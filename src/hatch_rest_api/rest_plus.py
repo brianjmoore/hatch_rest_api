@@ -93,6 +93,7 @@ class RestPlus(ShadowClientSubscriberMixin):
             "green": self.green,
             "blue": self.blue,
             "brightness": self.brightness,
+            "rainbow": self.color_random,
             "document_version": self.document_version,
         }
 
@@ -120,7 +121,7 @@ class RestPlus(ShadowClientSubscriberMixin):
     def set_on(self, on: bool):
         self._update({"isPowered": on})
 
-    def set_color(self, red: int, green: int, blue: int, brightness: int, random: bool = False):
+    def set_color(self, red: int, green: int, blue: int, brightness: int, rainbow: bool = False):
         self._update(
             {
                 "c": {
@@ -129,7 +130,18 @@ class RestPlus(ShadowClientSubscriberMixin):
                     "b": convert_from_hex(blue),
                     "i": convert_from_percentage(brightness),
                     "W": False,
-                    "R": random,
+                    "R": rainbow,
+                }
+            }
+        )
+
+    def set_rainbow_mode(self, brightness: int):
+        self._update(
+            {
+                "c": {
+                    "i": convert_from_percentage(brightness),
+                    "W": False,
+                    "R": True,
                 }
             }
         )
